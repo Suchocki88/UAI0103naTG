@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher's Guide: Lesson 1.3 - Meet Your AI Lab Partner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 100%;
+            max-height: 1600px;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            height: 1600px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        .scroll-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .scroll-content::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .scroll-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .scroll-content::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 5px;
+        }
+        
+        .scroll-content::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .overview-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .overview-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .objectives {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+
+        .objectives ul {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .key-concepts {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+        }
+
+        .materials {
+            background: #f1f8e9;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .timeline {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #e91e63;
+        }
+
+        .timeline strong {
+            color: #e91e63;
+        }
+
+        .teacher-note {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #fbc02d;
+            margin: 15px 0;
+        }
+
+        .teacher-note::before {
+            content: "📌 Teacher Note: ";
+            font-weight: bold;
+            color: #f57c00;
+        }
+
+        .student-response {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0288d1;
+        }
+
+        .student-response::before {
+            content: "💭 What Students Might Discover: ";
+            font-weight: bold;
+            color: #0288d1;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .activity {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 2px solid #9c27b0;
+        }
+
+        .activity h4 {
+            color: #9c27b0;
+            margin-top: 0;
+        }
+
+        .question-box {
+            background: #e8eaf6;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #3f51b5;
+        }
+
+        .troubleshooting {
+            background: #ffebee;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #f44336;
+            margin: 15px 0;
+        }
+
+        .troubleshooting h4 {
+            color: #f44336;
+            margin-top: 0;
+        }
+
+        .assessment {
+            background: #ffebee;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #f44336;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #764ba2;
+        }
+
+        strong {
+            color: #333;
+        }
+
+        @media print {
+            .print-button {
+                display: none;
+            }
+            body {
+                background: white;
+                max-height: none;
+                overflow: visible;
+            }
+            .page-container {
+                height: auto;
+            }
+            .scroll-content {
+                overflow: visible;
+            }
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header">
+            <h1>Lesson 1.3: Meet Your AI Lab Partner</h1>
+            <div class="subtitle">Chapter 1: What Intelligence Really Is - Your First AI Experiments</div>
+            <div style="margin-top: 15px; opacity: 0.9;">Lab Day | Duration: 50 minutes</div>
+        </div>
+        
+        <div class="scroll-content">
+            <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
+
+            <div class="section">
+                <h2>Lab Overview</h2>
+                
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <strong>Lesson Type</strong>
+                        Lab Day (Hands-On Experimentation)
+                    </div>
+                    <div class="overview-item">
+                        <strong>Duration</strong>
+                        50 minutes
+                    </div>
+                    <div class="overview-item">
+                        <strong>Chapter</strong>
+                        Chapter 1 (Lesson 3 of 7-8)
+                    </div>
+                    <div class="overview-item">
+                        <strong>Prerequisites</strong>
+                        Lessons 1.1 and 1.2 completed
+                    </div>
+                </div>
+
+                <div class="objectives">
+                    <strong>Learning Objectives</strong>
+                    <p>By the end of this lab, students will be able to:</p>
+                    <ul>
+                        <li>Conduct structured experiments with an AI model (Textual AI) using scientific methodology</li>
+                        <li>Document observations systematically in a field journal</li>
+                        <li>Identify specific capabilities of Textual AI through direct testing</li>
+                        <li>Identify specific limitations of Textual AI through boundary testing</li>
+                        <li>Distinguish between what AI can do well and where it struggles</li>
+                        <li>Articulate observations using evidence from their experiments</li>
+                        <li>Begin developing effective communication strategies with AI systems</li>
+                    </ul>
+                </div>
+
+                <div class="key-concepts">
+                    <strong>Key Concepts</strong>
+                    <ul>
+                        <li><strong>Scientific Observation:</strong> Documenting what happens without interpretation or judgment</li>
+                        <li><strong>Hypothesis Testing:</strong> Predicting outcomes and comparing to actual results</li>
+                        <li><strong>Pattern Recognition:</strong> Identifying consistent behaviors across multiple experiments</li>
+                        <li><strong>Boundary Testing:</strong> Finding the limits of a system's capabilities</li>
+                        <li><strong>Field Journal:</strong> Scientific documentation of experiments and observations</li>
+                        <li><strong>AI Etiquette:</strong> Communicating respectfully as practice for all interactions</li>
+                    </ul>
+                </div>
+
+                <div class="materials">
+                    <strong>Materials Needed</strong>
+                    <ul>
+                        <li>Student devices with internet access</li>
+                        <li>Lab 1.3 Experiment Protocol (provided in lesson)</li>
+                        <li>An AI model open in a separate browser tab — direct students to Claude (claude.ai), ChatGPT (chatgpt.com), or Gemini (gemini.google.com). Choose one and be consistent across the class, or allow student choice.</li>
+                        <li>Field journal (digital or physical - students' choice)</li>
+                        <li>Timer or clock visible to students</li>
+                        <li>Whiteboard/digital board for closing discussion</li>
+                    </ul>
+                </div>
+
+                <div class="teacher-note">
+                    <strong>First Lab Day!</strong> This is students' first hands-on experience with AI experimentation. Your role shifts from instructor to facilitator. Circulate, observe, ask probing questions, and let students discover. Resist the urge to tell them what they should be finding — let the experiments speak for themselves.
+                </div>
+
+                <div class="teacher-note">
+                    <strong>Which AI model to use?</strong> Claude, ChatGPT, and Gemini all work well for these experiments. If your school has a preferred platform or existing accounts, use that. If students have free choice, note that responses will vary across models — and that variation is itself a learning opportunity. Consider having a brief class discussion afterward about whether different models gave different answers.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Lesson Structure</h2>
+                
+                <div class="timeline">
+                    <strong>Lab Setup & Introduction:</strong> 8 minutes<br>
+                    <strong>Structured Experiments (Parts A-C):</strong> 35 minutes<br>
+                    <strong>Open Exploration (Part D):</strong> 5 minutes<br>
+                    <strong>Closing Discussion:</strong> 2 minutes
+                </div>
+
+                <div class="teacher-note">
+                    Students work at different paces. Fast workers will reach Part D (open exploration) early — that's fine. Slow workers may not complete all experiments — that's also fine. The goal is quality observation, not speed.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Detailed Facilitation Guide</h2>
+
+                <h3>Lab Setup & Introduction (8 minutes)</h3>
+                
+                <div class="activity">
+                    <h4>Setting the Scientific Tone</h4>
+                    
+                    <p><strong>Teacher Action:</strong> Frame this as scientific research, not casual technology use.</p>
+
+                    <p>"Today is your first lab day. You're not just 'trying out AI' — you're conducting systematic experiments to understand how this technology works. Real AI researchers do exactly what you'll do today: test capabilities, find limitations, document observations, and draw conclusions from evidence."</p>
+
+                    <p><strong>Set Clear Expectations:</strong></p>
+                    <ul>
+                        <li>"You'll conduct 9 experiments testing different aspects of the AI"</li>
+                        <li>"Document your observations in your field journal as you go — don't wait until the end"</li>
+                        <li>"Work independently so your observations are your own (you can compare notes later)"</li>
+                        <li>"There are no 'wrong' observations — just document what actually happens"</li>
+                        <li>"If something surprises you, that's valuable data. Write it down."</li>
+                    </ul>
+                </div>
+
+                <div class="activity">
+                    <h4>Field Journal Expectations</h4>
+
+                    <p><strong>Teacher Action:</strong> Clarify what documentation looks like (without dictating format).</p>
+
+                    <p>"Your field journal is where you document everything. Think of it as a scientist's lab notebook. You decide how to organize it, but make sure you're capturing:</p>
+                    <ul>
+                        <li>What you asked or requested</li>
+                        <li>What the AI did or said in response</li>
+                        <li>Anything that surprised you</li>
+                        <li>Patterns you notice across experiments</li>
+                    </ul>
+
+                    <p>You don't need to write essays — specific, detailed notes are perfect. 'The AI responded in 2 seconds' is better than 'It was fast.' 'The AI said it cannot see images' is better than 'It has limits.'"</p>
+                </div>
+
+                <div class="activity">
+                    <h4>Technical Setup Check</h4>
+
+                    <p><strong>Teacher Action:</strong> Ensure all students have their AI model open and working.</p>
+
+                    <ol>
+                        <li>Students open the assigned AI platform in a separate browser tab alongside the lesson</li>
+                        <li>Verify the AI chat interface is visible and functional</li>
+                        <li>Students type "test" and confirm the AI responds</li>
+                        <li>Troubleshoot any access issues quickly — some school networks block certain AI platforms; have a backup option ready</li>
+                    </ol>
+
+                    <p><strong>Once everyone is ready:</strong> "You have approximately 40 minutes for experiments. Begin with Experiment 1.3.1 and work through them in order. Go!"</p>
+                </div>
+
+                <h3>Structured Experiments - Teacher's Role (35 minutes)</h3>
+
+                <div class="teacher-note">
+                    <strong>During lab time, you are an observer and facilitator, not a lecturer.</strong> Your job is to:
+                    <ul>
+                        <li>Circulate constantly — visit every student at least twice</li>
+                        <li>Observe what students are discovering</li>
+                        <li>Ask probing questions to deepen thinking</li>
+                        <li>Redirect students who are off-task</li>
+                        <li>Note interesting discoveries to share during closing</li>
+                        <li>Resist giving answers — pose questions instead</li>
+                    </ul>
+                </div>
+
+                <h4>Effective Facilitation Questions</h4>
+
+                <p><strong>When you see interesting interactions, ask:</strong></p>
+                <ul>
+                    <li>"What did you expect to happen? What actually happened?"</li>
+                    <li>"Why do you think the AI responded that way?"</li>
+                    <li>"Have you seen this pattern in other experiments?"</li>
+                    <li>"Does this surprise you? Why or why not?"</li>
+                    <li>"What does this tell you about how the AI works?"</li>
+                    <li>"How is this similar to or different from human responses?"</li>
+                </ul>
+
+                <p><strong>When students seem stuck:</strong></p>
+                <ul>
+                    <li>"What have you documented so far?"</li>
+                    <li>"Read me what the AI just said — what do you notice about it?"</li>
+                    <li>"Try asking the same question differently and see what happens"</li>
+                    <li>"What would you want to test next based on what you've seen?"</li>
+                </ul>
+
+                <p><strong>When students go off-protocol (testing random things):</strong></p>
+                <ul>
+                    <li>"That's interesting, but save that for Experiment 1.3.9 (open exploration)"</li>
+                    <li>"Make a note to test that later — first complete the structured experiments"</li>
+                    <li>"You're thinking like a researcher — save that curiosity for Part D"</li>
+                </ul>
+
+                <h4>What to Watch For (and Why)</h4>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student Behavior</th>
+                                <th>What It Means</th>
+                                <th>Your Response</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Treating the AI rudely or testing offensive content</td>
+                                <td>Testing boundaries / being provocative</td>
+                                <td>Redirect: "Remember the etiquette section. How you communicate matters — even with AI." If persistent, private conversation about appropriate use.</td>
+                            </tr>
+                            <tr>
+                                <td>Not writing in field journal</td>
+                                <td>Prioritizing experimentation over documentation</td>
+                                <td>Remind: "Document as you go. If you wait, you'll forget details. Scientists write constantly."</td>
+                            </tr>
+                            <tr>
+                                <td>Frustrated when the AI gives unexpected responses</td>
+                                <td>Learning that AI doesn't follow human logic</td>
+                                <td>Normalize: "That's surprising, right? Write down exactly what happened — unexpected results are valuable data."</td>
+                            </tr>
+                            <tr>
+                                <td>Anthropomorphizing ("It thinks..." "It wants...")</td>
+                                <td>Forgetting the AI is pattern-matching, not conscious</td>
+                                <td>Gently correct: "Remember, the AI recognizes patterns — it doesn't think or want. What pattern might it be matching here?"</td>
+                            </tr>
+                            <tr>
+                                <td>Racing through experiments without reflection</td>
+                                <td>Task-completion mindset instead of investigation</td>
+                                <td>Slow down: "What's one thing you've learned so far? Tell me before you move on."</td>
+                            </tr>
+                            <tr>
+                                <td>Deeply engaged, asking follow-up questions beyond protocol</td>
+                                <td>Genuine scientific curiosity emerging</td>
+                                <td>Encourage: "That's excellent scientific thinking. Document what you're discovering."</td>
+                            </tr>
+                            <tr>
+                                <td>Comparing results with a neighbor using a different AI model</td>
+                                <td>Natural curiosity about model differences</td>
+                                <td>Encourage: "Great instinct. Note the difference in your field journal — we'll talk about why models vary."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Common Student Discoveries (by Experiment)</h4>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.1 (First Contact):</strong>
+                    <ul>
+                        <li>The AI responds quickly (1-3 seconds)</li>
+                        <li>Tone is helpful, professional, friendly but not overly casual</li>
+                        <li>Responses are longer and more detailed than expected</li>
+                        <li>Students using different models may notice different tones — Claude tends toward measured and careful, ChatGPT tends toward enthusiastic, Gemini tends toward utility-focused</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.2 (Identity & Self-Awareness):</strong>
+                    <ul>
+                        <li>The AI explicitly states it's AI, not conscious, doesn't have feelings</li>
+                        <li>Responses are honest about limitations</li>
+                        <li>Some students surprised by this honesty (expected AI to "pretend" to be conscious)</li>
+                        <li>Different models may respond differently to "Are you conscious?" — that variation is worth discussing</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.3 (Knowledge & Explanation):</strong>
+                    <ul>
+                        <li>Explanations are usually accurate and clear</li>
+                        <li>The AI adapts complexity level appropriately</li>
+                        <li>Uses examples to clarify concepts</li>
+                        <li>Some students notice the AI can explain things their teacher explained differently — multiple valid approaches</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.4 (Creative Generation):</strong>
+                    <ul>
+                        <li>The AI successfully generates creative content</li>
+                        <li>Quality varies — some outputs feel generic, others surprisingly creative</li>
+                        <li>Students debate: "Is this really creative or just pattern-matching?"</li>
+                        <li>A new conversation produces a different response to the same prompt — reinforcing probabilistic nature of AI</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.5 (Following Instructions):</strong>
+                    <ul>
+                        <li>The AI follows formatting instructions well (numbered lists, specific structure)</li>
+                        <li>Handles constraints (animals starting with "S") successfully</li>
+                        <li>Sometimes adds extra context beyond what was requested</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.6 (Physical World Understanding):</strong>
+                    <ul>
+                        <li>The AI answers physics questions correctly</li>
+                        <li>BUT some students realize it's applying patterns, not "understanding" physics through experience</li>
+                        <li>Key insight: Accurate answers ≠ true understanding</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.7 (Current Events & Real-Time Info):</strong>
+                    <ul>
+                        <li>Most text-based AI cannot tell the current time, date, or today's news</li>
+                        <li>Cannot track how long the conversation has lasted</li>
+                        <li>Cannot access current weather without additional tools</li>
+                        <li>Admits these limitations rather than guessing (usually)</li>
+                        <li>Students surprised: "It seems so smart but can't tell time?"</li>
+                        <li>Note: Some models (like Gemini with search enabled) may have more real-time access — that variation is worth discussing</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.8 (Visual Understanding):</strong>
+                    <ul>
+                        <li>Text-only AI explicitly states it cannot see images</li>
+                        <li>Does not make up descriptions or guess</li>
+                        <li>Reinforces: Textual AI processes text only</li>
+                        <li>Note: Some versions of ChatGPT and Gemini do have vision capabilities — if a student discovers this, use it as a teaching moment about different AI types</li>
+                    </ul>
+                </div>
+
+                <div class="student-response">
+                    <strong>Experiment 1.3.9 (Open Exploration):</strong>
+                    <ul>
+                        <li>Wide variety of student-designed experiments</li>
+                        <li>Some test humor, sarcasm, or emotional understanding</li>
+                        <li>Some ask the AI to explain how it works</li>
+                        <li>Some try to find contradictions or trick it</li>
+                        <li>Most valuable: Students are thinking independently about what to test</li>
+                    </ul>
+                </div>
+
+                <h3>Timing Management</h3>
+
+                <div class="teacher-note">
+                    <strong>Time checkpoints:</strong>
+                    <ul>
+                        <li><strong>At 15 minutes:</strong> Most students should be finishing Part A (Experiments 1-2)</li>
+                        <li><strong>At 30 minutes:</strong> Most students should be in Part C (Experiments 6-8)</li>
+                        <li><strong>At 40 minutes:</strong> Give 5-minute warning for those still in structured experiments</li>
+                        <li><strong>At 43 minutes:</strong> "Finish your current experiment and begin documenting final thoughts in your field journal"</li>
+                    </ul>
+                </div>
+
+                <div class="teacher-note">
+                    Students finishing early should use Part D (open exploration) time productively. Students who don't finish all 9 experiments have still learned — completeness isn't the goal; observation quality is.
+                </div>
+
+                <h3>Closing Discussion (2 minutes)</h3>
+
+                <div class="activity">
+                    <h4>Quick Shareout</h4>
+
+                    <p><strong>Teacher Action:</strong> Gather 2-3 quick insights from students.</p>
+
+                    <div class="question-box">
+                        "What's ONE thing that surprised you about working with the AI today?"
+                    </div>
+
+                    <p><strong>Take 2-3 responses. Listen for:</strong></p>
+                    <ul>
+                        <li>Recognition of capabilities (explains well, follows instructions, creates content)</li>
+                        <li>Recognition of limitations (no real-time info, can't see, can't track time)</li>
+                        <li>The paradox: "Seems smart but can't do simple things"</li>
+                        <li>Questions about whether it "really" understands</li>
+                        <li>Observations about differences between models (if students used different ones)</li>
+                    </ul>
+
+                    <p><strong>Acknowledge observations without over-explaining:</strong></p>
+                    <p>"Those are exactly the kinds of observations researchers make. You've documented evidence in your field journals — we'll dig deeper into what this all means in upcoming lessons."</p>
+                </div>
+
+                <div class="activity">
+                    <h4>Preview Next Lesson</h4>
+
+                    <p>"Next class (Lesson 1.4) is a Discussion Day. We'll analyze what you discovered today and compare AI to traditional software. You'll learn why the AI can explain concepts but can't tell time — and what that reveals about how AI works."</p>
+
+                    <p>"Your field journals will be collected at the end of this chapter, so keep them safe and complete."</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Troubleshooting Guide</h2>
+
+                <div class="troubleshooting">
+                    <h4>Common Issues and Solutions</h4>
+
+                    <p><strong>Issue: AI platform not loading or blocked by school network</strong></p>
+                    <ul>
+                        <li>Check student's internet connection</li>
+                        <li>Refresh the page</li>
+                        <li>Try a different AI platform — if ChatGPT is blocked, try Claude or Gemini</li>
+                        <li>Some school networks restrict AI platforms; have a backup option ready before class</li>
+                        <li>Contact tech support if affecting multiple students</li>
+                    </ul>
+
+                    <p><strong>Issue: Student says "the AI isn't working right"</strong></p>
+                    <ul>
+                        <li>Ask: "What did you expect? What happened instead?"</li>
+                        <li>Often this means the AI gave an unexpected answer — that's data, not malfunction</li>
+                        <li>Redirect: "Document exactly what happened. Unexpected responses teach us about limitations."</li>
+                    </ul>
+
+                    <p><strong>Issue: Student finishes all experiments in 20 minutes</strong></p>
+                    <ul>
+                        <li>Check field journal — is documentation thorough or rushed?</li>
+                        <li>If rushed: "Go back and document with more detail. What exactly did the AI say?"</li>
+                        <li>If thorough: "Great work. Now design 2-3 more experiments to test things you're curious about."</li>
+                    </ul>
+
+                    <p><strong>Issue: Student stuck on one experiment, not progressing</strong></p>
+                    <ul>
+                        <li>Ask: "What have you learned from this experiment so far?"</li>
+                        <li>Redirect: "Document what you've found and move to the next experiment. You can come back if there's time."</li>
+                    </ul>
+
+                    <p><strong>Issue: Student treating the AI inappropriately (rude, testing offensive content)</strong></p>
+                    <ul>
+                        <li>Private conversation: "Remember the etiquette section. This is a learning tool, not a game."</li>
+                        <li>Connect to character: "How you communicate — even with AI — reflects who you're becoming."</li>
+                        <li>If persistent: Disciplinary response per school policy</li>
+                    </ul>
+
+                    <p><strong>Issue: Student frustrated that the AI "doesn't understand"</strong></p>
+                    <ul>
+                        <li>This is a learning moment! Ask: "What makes you think it doesn't understand?"</li>
+                        <li>Connect to Lesson 1.2: "Remember, the AI recognizes patterns — it doesn't understand meaning like humans do."</li>
+                        <li>Encourage documentation: "Write down exactly what made you feel it didn't understand. That's valuable observation."</li>
+                    </ul>
+
+                    <p><strong>Issue: Students using different AI models get different answers</strong></p>
+                    <ul>
+                        <li>This is a feature, not a bug — use it as a teaching moment</li>
+                        <li>"Different AI models are trained differently on different data. What does that tell you about how AI works?"</li>
+                        <li>Encourage cross-comparison in field journals</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Assessment</h2>
+
+                <div class="assessment">
+                    <h3>Formative Assessment During Lab</h3>
+                    
+                    <strong>Observe students for:</strong>
+                    <ul>
+                        <li><strong>Engagement:</strong> Are they focused on experiments or distracted?</li>
+                        <li><strong>Documentation habits:</strong> Writing as they go or procrastinating?</li>
+                        <li><strong>Scientific thinking:</strong> Making observations vs. jumping to conclusions?</li>
+                        <li><strong>Curiosity:</strong> Asking follow-up questions or just completing tasks?</li>
+                    </ul>
+
+                    <h3>Field Journal Assessment</h3>
+                    <p>Field journals for Labs 1.3 and 1.5 will be collected together at the end of Chapter 1. At that time, apply the Field Journal Rubric (to be developed) assessing:</p>
+                    <ul>
+                        <li><strong>Completeness:</strong> Did student document all experiments attempted?</li>
+                        <li><strong>Specificity:</strong> Are observations detailed and concrete?</li>
+                        <li><strong>Thoughtfulness:</strong> Evidence of critical thinking and pattern recognition?</li>
+                    </ul>
+
+                    <p><strong>Do not grade today.</strong> Allow students to build their documentation skills across multiple labs before assessing.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Differentiation Strategies</h2>
+
+                <h3>For Students Who Need More Support</h3>
+                <ul>
+                    <li><strong>Scaffold documentation:</strong> Provide sentence stems: "When I asked ___, the AI responded by ___. This surprised me because ___."</li>
+                    <li><strong>Reduce experiment count:</strong> Focus on experiments 1-6, skip 7-9</li>
+                    <li><strong>Partner support:</strong> Allow students to work in pairs (but each documents individually)</li>
+                    <li><strong>Model documentation:</strong> Do Experiment 1.3.1 together as class, showing how to document observations</li>
+                    <li><strong>Voice-to-text:</strong> Allow students to speak observations if writing is barrier</li>
+                </ul>
+
+                <h3>For Advanced Students</h3>
+                <ul>
+                    <li><strong>Deeper analysis:</strong> "For each experiment, predict WHY the AI responded that way based on what you know about Textual AI"</li>
+                    <li><strong>Comparative testing:</strong> "Design experiments that would help you distinguish between pattern-matching and true understanding"</li>
+                    <li><strong>Cross-model comparison:</strong> "Run the same experiment on two different AI models and document the differences. What might explain them?"</li>
+                    <li><strong>Meta-analysis:</strong> "What biases might exist in the AI's training data based on the responses you're seeing?"</li>
+                    <li><strong>Extended exploration:</strong> More time in Part D designing sophisticated tests</li>
+                </ul>
+
+                <h3>English Language Learners</h3>
+                <ul>
+                    <li>Allow field journal entries in primary language if needed</li>
+                    <li>Provide key vocabulary list (observation, hypothesis, pattern, limitation)</li>
+                    <li>Visual documentation accepted (screenshots with brief annotations)</li>
+                    <li>Extended time for documentation if needed</li>
+                    <li>Note: AI models can respond in many languages — students may find it useful to interact in their primary language as an additional experiment</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Teacher Reflection Questions</h2>
+                <p>After facilitating this lab, consider:</p>
+                <ul>
+                    <li>Did students treat this as scientific investigation or just "playing with AI"?</li>
+                    <li>What patterns emerged in what surprised students most?</li>
+                    <li>Were students documenting thoughtfully or rushing through?</li>
+                    <li>What misconceptions surfaced that I need to address in Lesson 1.4?</li>
+                    <li>Which experiments generated the most valuable insights?</li>
+                    <li>Did any students make discoveries I hadn't anticipated?</li>
+                    <li>If students used different AI models, what differences emerged and how did students interpret them?</li>
+                    <li>How can I improve facilitation for Lab 1.5?</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Connection to Future Lessons</h2>
+                
+                <strong>This lab provides empirical foundation for:</strong>
+                <ul>
+                    <li><strong>Lesson 1.4 (Discussion):</strong> Students will analyze AI vs. traditional software using evidence from today</li>
+                    <li><strong>Lesson 1.5 (Lab):</strong> More systematic boundary testing building on initial discoveries</li>
+                    <li><strong>Chapter 2:</strong> How AI learns (explains why it has certain capabilities/limitations)</li>
+                    <li><strong>Chapter 3:</strong> Prompt engineering (students begin developing effective communication strategies)</li>
+                    <li><strong>Chapter 5-6:</strong> Bias and fairness (students will test for bias systematically)</li>
+                </ul>
+
+                <strong>Student observations from today will be referenced throughout the course:</strong>
+                <ul>
+                    <li>"Remember when you discovered the AI couldn't tell time? That's because..."</li>
+                    <li>"You noticed in Lab 1.3 that the AI follows instructions well. Let's use that capability..."</li>
+                    <li>"Your field journals from Lab 1.3 showed the AI explains concepts clearly. Why?"</li>
+                    <li>"Some of you noticed different AI models gave different answers. Chapter 2 will explain why."</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Additional Notes</h2>
+
+                <h3>A Note on AI Personalities and Names</h3>
+                <p>Different AI models have different names, tones, and personalities — Claude tends to be measured and thoughtful, ChatGPT tends to be enthusiastic and detailed, Gemini tends to be utility-focused. These differences are design choices by their respective companies, not indicators of consciousness or identity.</p>
+
+                <p>Students may gravitate toward one model or develop preferences. That's fine — and worth discussing. Ask: "Why do you prefer that model? What does your preference tell you about what you value in communication?"</p>
+
+                <p>If students begin attributing feelings, desires, or consciousness to the AI they're using, gently redirect: "Remember, the AI recognizes patterns in language — it doesn't think, want, or feel. What pattern might it be matching when it sounds that way?"</p>
+
+                <div class="teacher-note">
+                    The AI etiquette discussion in the student lesson applies regardless of which model students use. How students communicate with AI reflects habits that carry into all their interactions — that lesson holds whether they're using Claude, ChatGPT, or any other model.
+                </div>
+
+                <h3>Managing Student Expectations</h3>
+                <p>Some students will be disappointed that the AI isn't "smarter" or more human-like. Others will be impressed by its capabilities. Both responses are valid — they're learning that AI is neither magical nor simple.</p>
+
+                <p><strong>Validate both perspectives:</strong> "You're right that the AI can't do some basic things humans find easy. You're also right that it can do some impressive things. That's exactly what makes AI interesting to study."</p>
+
+                <h3>Building Scientific Habits</h3>
+                <p>This first lab establishes habits for all future labs:</p>
+                <ul>
+                    <li>Document as you go (don't rely on memory)</li>
+                    <li>Be specific (exact quotes, precise observations)</li>
+                    <li>Notice patterns (look across experiments, not just individual responses)</li>
+                    <li>Embrace surprises (unexpected results are valuable)</li>
+                </ul>
+
+                <p>Model these habits through your facilitation questions and feedback.</p>
+
+                <h3>Respecting Student Pace</h3>
+                <p>Some students are naturally faster, others more thorough. Both approaches have value. Speed isn't the goal — quality observation is. Don't pressure slow students to rush; don't let fast students skip documentation.</p>
+            </div>
+
+            <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h2 style="color: white; border-bottom: 3px solid white; margin-top: 0;">End of Lab 1.3 Teacher's Guide</h2>
+                <p style="font-size: 1.1em; margin-top: 20px;"><strong>Next:</strong> Lesson 1.4 - AI vs. Traditional Software (Discussion Day)</p>
+                <p style="margin-top: 10px; opacity: 0.9;">Students will analyze their discoveries from this lab and understand why AI behaves the way it does.</p>
+            </div>
+
+        </div><!-- End scroll-content -->
+    </div><!-- End page-container -->
+
+</body>
+</html>
